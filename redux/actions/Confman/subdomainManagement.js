@@ -19,8 +19,7 @@ export const fetchData = callback => {
       dispatch({ type: GET_SUBDOMAIN_URLS, payload: data })
       callback(res)
     } catch (err) {
-      console.log(err)
-      callback(err)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -33,8 +32,7 @@ export const approveSubdomain = (id, callback) => {
       dispatch({ type: APPROVE_SUBDOMAIN_URL, payload: data })
       callback(res)
     } catch (err) {
-      console.log(err)
-      callback(err)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -47,8 +45,7 @@ export const denySubdomain = (id, data, callback) => {
       dispatch({ type: DENY_SUBDOMAIN_URL, payload: responseData })
       callback(res)
     } catch (err) {
-      console.log(err)
-      callback(err)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -61,8 +58,7 @@ export const deleteSubdomain = (id, callback) => {
       dispatch({ type: DENY_SUBDOMAIN_URL, payload: data })
       callback(res)
     } catch (err) {
-      console.log(err)
-      callback(err)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }

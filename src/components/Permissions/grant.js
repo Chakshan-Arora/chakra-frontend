@@ -63,13 +63,11 @@ export default function GrantPermissionForm () {
     dispatch(
       getAllNodes(res => {
         if (res.status === 200) setNodes(res.data)
-        else console.log(res)
       })
     )
     dispatch(
       getJoshFolders(res => {
         if (res.status === 200) setJoshFolders(res.data)
-        else console.log(res)
       })
     )
   }, [])
@@ -123,7 +121,6 @@ export default function GrantPermissionForm () {
         dispatch(
           getPages(value.id, res => {
             if (res.status === 200) setPages(res.data)
-            else console.log(res)
           })
         )
       }
@@ -163,9 +160,7 @@ export default function GrantPermissionForm () {
         })
         setSearchedOption(arr)
       })
-      .catch(function (error) {
-        console.log(error)
-      })
+      .catch(() => {})
   }
 
   const showToast = status => {

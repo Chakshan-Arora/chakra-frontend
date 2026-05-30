@@ -24,23 +24,11 @@ export default function ShorturlManagement() {
   const [objectID, setObjectID] = useState()
 
   const SUCCESS = 200
-  const INTERNAL_SERVER_ERROR = 500
 
   const showToast = res => {
-    switch (res.status) {
-      case SUCCESS:
-        dispatch(fetchShorturls((status) => {}))
-        generateToast('success', 'Shorturl ' + res.data.status)
-        break
-      case INTERNAL_SERVER_ERROR:
-        generateToast('error', 'Internal Server Error')
-        break
-      default:
-        for (const key in res.data) {
-          const errors = res.data[key]
-          errors.forEach((err) => generateToast('error', `${key}: ${err}`))
-        }
-        break
+    if (res.status === SUCCESS) {
+      dispatch(fetchShorturls((status) => {}))
+      generateToast('success', res.data.msg || 'Shorturl request updated')
     }
   }
 

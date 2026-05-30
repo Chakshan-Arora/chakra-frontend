@@ -22,7 +22,7 @@ export const getAllFooters = (callback = () => {}) => {
       dispatch(apiDispatch(GET_ALL_FOOTERS, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -34,7 +34,7 @@ export const getFooter = (id, callback = () => {}) => {
       dispatch(apiDispatch(GET_FOOTER, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -46,7 +46,7 @@ export const createFooter = (footerData, callback = () => {}) => {
       dispatch(apiDispatch(UPDATE_FOOTER, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err.response?.status || 'error')
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -58,7 +58,7 @@ export const updateFooter = (id, footerData, callback = () => {}) => {
       dispatch(apiDispatch(UPDATE_FOOTER, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err.response?.status || 'error')
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -70,7 +70,7 @@ export const patchFooter = (id, footerData, callback = () => {}) => {
       dispatch(apiDispatch(UPDATE_FOOTER, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err.response?.status || 'error')
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -81,7 +81,7 @@ export const deleteFooter = (id, callback = () => {}) => {
       const res = await apiClient.delete(deleteFooterAPIUrl(id))
       callback(res.status)
     } catch (err) {
-      callback(err.response?.status || 'error')
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -92,7 +92,7 @@ export const resetFooter = (callback = () => {}) => {
       dispatch(apiDispatch(UPDATE_FOOTER, {}))
       callback()
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }

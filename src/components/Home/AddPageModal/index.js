@@ -52,9 +52,7 @@ export default function AddPageModal(props) {
         })
         setOptions(arr)
       })
-      .catch(function (error) {
-        console.log(error)
-      })
+      .catch(() => {})
   }
   const handleSearch = event => {
     setsearchName(event.target.value)
@@ -89,17 +87,8 @@ export default function AddPageModal(props) {
   }
 
   const showToast = res => {
-    switch (res.status) {
-      case CREATE_SUCCESS:
-        generateToast('success', 'Created ' + props.text + ' successfully')
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Create ' + props.text + ' failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
+    if (res.status === CREATE_SUCCESS) {
+      generateToast('success', 'Created ' + props.text + ' successfully')
     }
   }
 

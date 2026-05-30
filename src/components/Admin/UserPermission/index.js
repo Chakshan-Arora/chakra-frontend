@@ -99,9 +99,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
         })
         setSearchedOption(arr)
       })
-      .catch(function (error) {
-        console.log(error)
-      })
+      .catch(() => {})
   }
 
   const handleSearch = e => {

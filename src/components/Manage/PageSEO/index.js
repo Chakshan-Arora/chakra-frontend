@@ -50,19 +50,8 @@ const PageSEO = ({ pid }) => {
   const [updateState, setUpdateState] = useState(UPDATE_SUCCESS)
 
   const showToast = status => {
-    switch (status) {
-      case UPDATE_SUCCESS:
-        generateToast('success', 'Updated Page successfully')
-        break
-      case DRAFT_NOT_FOUND:
-        generateToast(
-          'warning',
-          'Please edit and save something to Update the page'
-        )
-        break
-      default:
-        generateToast('error', 'Update Page failed')
-        break
+    if (status === UPDATE_SUCCESS) {
+      generateToast('success', 'Updated Page successfully')
     }
   }
 

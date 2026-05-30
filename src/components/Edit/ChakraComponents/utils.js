@@ -188,16 +188,6 @@ export const addNewSection = (componentJson, completeJsonData) => {
   return completeJsonData
 }
 
-const getSaveErrorToastMessage = responseBody => {
-  const msg = responseBody?.msg
-  if (typeof msg === 'string' && msg.toLowerCase().includes('enter a valid url')) {
-    return 'Invalid links in table. Please check all links.'
-  }
-  return typeof msg === 'string' && msg.trim() !== ''
-    ? msg
-    : 'Error setting page'
-}
-
 export const save = (
   dispatch,
   pageId,
@@ -210,14 +200,9 @@ export const save = (
     setPageJson(
       pageId,
       setComponentJSON(activeComponentId, data, pageJson),
-      (status, responseBody) => {
-        switch (status) {
-          case SUCCESS:
-            generateToast('success', 'Saved Successfully', 1000)
-            break
-          default:
-            generateToast('error', getSaveErrorToastMessage(responseBody), 2000)
-            break
+      status => {
+        if (status === SUCCESS) {
+          generateToast('success', 'Saved Successfully', 1000)
         }
       }
     )
@@ -236,14 +221,9 @@ export const saveAndAdd = (
   const newDesc = data
   newJson = addSiblingComponentJSON(activeComponentId, newDesc, newJson)
   dispatch(
-    setPageJson(pageId, newJson, (status, responseBody) => {
-      switch (status) {
-        case SUCCESS:
-          generateToast('success', 'Saved Successfully', 1000)
-          break
-        default:
-          generateToast('error', getSaveErrorToastMessage(responseBody), 2000)
-          break
+    setPageJson(pageId, newJson, status => {
+      if (status === SUCCESS) {
+        generateToast('success', 'Saved Successfully', 1000)
       }
     })
   )
@@ -256,7 +236,7 @@ export async function getImages (pageId, callback) {
     )
     callback(res.data.images)
   } catch (err) {
-    console.log(err)
+    callback([])
   }
 }
 

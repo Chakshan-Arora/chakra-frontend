@@ -22,6 +22,19 @@ const ToastProvider = ({ children }) => {
     setTimeout(timeout)
   }
 
+  React.useEffect(() => {
+    const handleApiError = (event) => {
+      const msg = event.detail?.message || "Something went wrong"
+      const duration = msg.length > 60 ? 7000 : 3000
+      generateToast('error', msg, duration)
+    }
+    window.addEventListener('API_ERROR', handleApiError)
+    
+    return () => {
+      window.removeEventListener('API_ERROR', handleApiError)
+    }
+  }, [])
+
   return (
     <>
       <ToastContext.Provider value={{ generateToast: generateToast }}>

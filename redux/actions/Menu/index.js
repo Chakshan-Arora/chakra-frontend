@@ -16,7 +16,7 @@ export const getAllMenus = (callback = () => {}) => {
       dispatch(apiDispatch(GET_ALL_MENUS, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -28,7 +28,7 @@ export const getMenu = (id, callback = () => {}) => {
       dispatch(apiDispatch(GET_MENU, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -42,18 +42,14 @@ export const updateMenu = (id, menu, callback = () => {}) => {
       dispatch(apiDispatch(UPDATE_MENU, res.data))
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
 
 export const resetMenu = (callback = () => {}) => {
-  return async dispatch => {
-    try {
-      dispatch(apiDispatch(UPDATE_MENU, {}))
-      callback(res.status)
-    } catch (err) {
-      callback(err)
-    }
+  return dispatch => {
+    dispatch(apiDispatch(UPDATE_MENU, {}))
+    callback(200)
   }
 }

@@ -20,7 +20,7 @@ export const getRootNodes = callback => {
       dispatch({ type: GET_ROOT_NODES, payload: res.data })
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -31,7 +31,7 @@ export const getAllNodes = callback => {
       const res = await apiClient.get(getAllNodesAPIUrl())
       callback(res)
     } catch (err) {
-      callback(err)
+      callback({ status: err.response?.status ?? 500, data: [] })
     }
   }
 }
@@ -48,9 +48,9 @@ export const setNodeData = (activeNode, callback) => {
     try {
       const res = await apiClient.get(getNodeDataUrl(activeNode))
       dispatch({ type: GET_NODE_DATA, payload: res.data })
-      callback({status : res.status, data : res.data})
+      callback({ status: res.status, data: res.data })
     } catch (err) {
-      callback(err)
+      callback({ status: err.response?.status ?? 500, data: null })
     }
   }
 }
@@ -60,9 +60,9 @@ export const addNodeData = (node, callback) => {
     try {
       const res = await apiClient.get(getNodeDataUrl(node))
       dispatch({ type: UPDATE_ACTIVE_NODE_DATA, payload: res.data })
-      callback({status : res.status, data : res.data})
+      callback({ status: res.status, data: res.data })
     } catch (err) {
-      callback(err)
+      callback({ status: err.response?.status ?? 500, data: null })
     }
   }
 }
@@ -75,7 +75,7 @@ export const duplicatePage = (pageId, title, callback) => {
       })
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -87,7 +87,7 @@ export const createPage = (data, callback) => {
       dispatch({ type: CREATE_PAGE, payload: res.data })
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -98,7 +98,7 @@ export const createNode = (data, callback) => {
       const res = await apiClient.post(FOLDER_APIS.create_node, data)
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -108,7 +108,7 @@ export const createStaticNode = (id, callback) => {
       const res = await apiClient.get(`${FOLDER_APIS.folderItem}/${id}/${FOLDER_APIS.create_static}`)
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -119,7 +119,7 @@ export const getTemplates = callback => {
       const res = await apiClient.get(getTemplatesAPIUrl())
       callback(res)
     } catch (err) {
-      callback(err)
+      callback({ status: err.response?.status ?? 500, data: [] })
     }
   }
 }
@@ -130,7 +130,7 @@ export const publishAll = (data, callback) => {
       const res = await apiClient.post(publishAllPagesUrl(), data)
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -141,7 +141,7 @@ export const getPublishState = (id, callback) => {
       const res = await apiClient.get(getPublishStateUrl(id))
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }

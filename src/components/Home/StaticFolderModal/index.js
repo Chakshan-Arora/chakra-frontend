@@ -28,17 +28,8 @@ export default function StaticNodeModal(props) {
   }
 
   const showToast = res => {
-    switch (res.status) {
-      case CREATE_SUCCESS:
-        generateToast('success', 'Created ' + 'static folder' + ' successfully')
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Create ' + 'static folder' + ' failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
+    if (res.status === CREATE_SUCCESS) {
+      generateToast('success', 'Created static folder successfully')
     }
   }
 

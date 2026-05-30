@@ -38,17 +38,8 @@ export const PublishAllModal = (props) => {
   }
 
   const showToastPublishAll = res => {
-    switch (res.status) {
-      case SUCCESS_PUBLISH_ALL:
-        generateToast('success', 'Publishing folder in progress')
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Publish Page failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
+    if (res.status === SUCCESS_PUBLISH_ALL) {
+      generateToast('success', 'Publishing folder in progress')
     }
   }
 
@@ -74,9 +65,9 @@ export const PublishAllModal = (props) => {
   const checkPublishState = parentNode => {
     dispatch(
       getPublishState(parentNode, res => {
-        if (res.data.msg === 'SUCCESS') {
+        if (res.data.status === 'SUCCESS') {
           setPublishAllStatus(false)
-        } else if (res.data.msg === 'PENDING') {
+        } else if (res.data.status === 'PENDING') {
           let res = {
             status: 201,
             data: {

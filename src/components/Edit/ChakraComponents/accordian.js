@@ -196,11 +196,7 @@ export function AccordionItemEditForm (props) {
       )
     }
     dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
-          console.log('Error setting page JSON')
-        }
-      })
+      setPageJson(props.pageId, newJson, () => {})
     )
   }
 

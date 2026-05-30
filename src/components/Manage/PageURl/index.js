@@ -46,9 +46,7 @@ const PageURL = ({ pid }) => {
       .then(res => {
         setSubdomains(res.data.subdomains)
       })
-      .catch(({ response }) => {
-        console.log(response.data)
-      })
+      .catch(() => {})
   }, [pid])
 
   useEffect(() => {

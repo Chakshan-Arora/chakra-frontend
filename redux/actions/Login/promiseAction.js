@@ -8,9 +8,11 @@ const PromiseAction = code => {
       type: PROMISE,
       payload: getUser(code)
     })
-    response.payload.then(data => {
-      dispatch(LoginActionCreator(data))
-    })
+    response.payload
+      .then(data => {
+        if (data.log) dispatch(LoginActionCreator(data))
+        else dispatch({ type: 'LOGIN_FAILED', payload: data })
+      })
   }
 }
 

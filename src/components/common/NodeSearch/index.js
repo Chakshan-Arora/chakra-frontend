@@ -1,4 +1,4 @@
-import { FormControl, TextField } from '@material-ui/core'
+import { FormControl, TextField, CircularProgress } from '@material-ui/core'
 import { Autocomplete } from '@material-ui/lab'
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux'
@@ -10,21 +10,22 @@ const NodeSearch = ({ setSelectedNode, selectedNode }) => {
   const dispatch = useDispatch()
   const styles = useStyles()
   const [defaultSelectedNode,setDefaultSelectedNode]=React.useState({})
+  const [loading, setLoading] = useState(false)
+  
   useEffect(() => {
+    setLoading(true)
     dispatch(
       getAllNodes(res => {
-        if(selectedNode) {
-        let currentNode = res.data.find(obj=>{
-          return obj.id == selectedNode.substring(1)
-        })
-        setDefaultSelectedNode(currentNode)
-        setSelectedNode(currentNode.id)
-        }
-        else
-        setDefaultSelectedNode(null)
-        if (res.status === 200) setNodes(res.data)
-        else {
-          console.log(res)
+        setLoading(false)
+        if (res.status === 200) {
+          setNodes(res.data)
+          if (selectedNode) {
+            const currentNode = res.data.find(obj => obj.id == selectedNode.substring(1))
+            setDefaultSelectedNode(currentNode)
+            setSelectedNode(currentNode?.id)
+          } else {
+            setDefaultSelectedNode(null)
+          }
         }
       })
     )
@@ -52,12 +53,21 @@ const NodeSearch = ({ setSelectedNode, selectedNode }) => {
           getOptionLabel={option => option.path}
           renderInput={params => (
             <TextField
-                className={styles.textfieldInput}
+              {...params}
+              className={styles.textfieldInput}
               margin='dense'
               size='medium'
-              {...params}
               label='Folder'
               variant='outlined'
+              InputProps={{
+                ...params.InputProps,
+                endAdornment: (
+                  <React.Fragment>
+                    {loading ? <CircularProgress color="inherit" size={20} /> : null}
+                    {params.InputProps.endAdornment}
+                  </React.Fragment>
+                ),
+              }}
             />
           )}
           onChange={handleChangeParentNode}

@@ -55,9 +55,7 @@ export default function ComponentTree(props) {
       const jsonCopy = { ...editStore.pageJson }
       deleteComponent(id, jsonCopy)
       dispatch(
-        setPageJson(props.pageId, jsonCopy, res => {
-          console.log(res)
-        })
+        setPageJson(props.pageId, jsonCopy, () => {})
       )
     }
     setIsDelete(false)
@@ -257,9 +255,7 @@ export default function ComponentTree(props) {
     newBodyChildren.push({ label: 'Footer', innerText: '' })
     newJson.children[1].children = newBodyChildren
     dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) console.log(status)
-      })
+      setPageJson(props.pageId, newJson, () => {})
     )
   }
 

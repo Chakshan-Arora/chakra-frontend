@@ -54,18 +54,9 @@ export default function SubdomainManagement() {
   }, [])
 
   const showToast = res => {
-    switch (res.status) {
-      case SUCCESS:
-        dispatch(fetchData((status) => {}))
-        generateToast('success', 'Subdomain ' + res.data.status)
-        break
-      case DELETE:
-        dispatch(fetchData((status) => {}))
-        generateToast('success', 'Subdomain request deleted')
-        break
-      default:
-        generateToast('error', 'Request Failed')
-        break
+    if (res.status === SUCCESS || res.status === DELETE) {
+      dispatch(fetchData((status) => {}))
+      generateToast('success', res.data.msg || 'Subdomain request updated')
     }
   }
 

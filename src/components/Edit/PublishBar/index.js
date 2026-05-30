@@ -31,50 +31,19 @@ export default function PublishBar(props) {
   const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
   const [isRestore, setIsRestore] = React.useState(false)
   const showToast = status => {
-    switch (status) {
-      case PUBLISH_SUCCESS:
+    if (status === PUBLISH_SUCCESS) {
         generateToast('success', 'Published Page successfully')
-        break
-      case DRAFT_NOT_FOUND:
-        generateToast(
-          'warning',
-          'Please edit and save something to Publish the page'
-        )
-      default:
-        generateToast('error', 'Publish Page failed')
-        break
     }
   }
 
   const showToastRestore = res => {
-    switch (res.status) {
-      case RESTORE_SUCCESS:
+    if (res.status === RESTORE_SUCCESS) {
         generateToast('success', 'Page restored to previous published version')
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Page restoring failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
     }
   }
   const showHindiToast = res => {
-    switch (res.status) {
-      case HINDI_SUCCESS:
-        if (res.data.error)
-          generateToast('error', res.data.error)
-        else
-          generateToast('success', res.data.msg)
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Page conversion failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
+    if (res.status === HINDI_SUCCESS) {
+      generateToast('success', res.data.msg)
     }
   }
 
@@ -159,7 +128,7 @@ export default function PublishBar(props) {
             variant='contained'
             onClick={handlePublish}
           >
-            Publish
+            {publishState === PUBLISH_SUCCESS ? 'Publish' : 'Retry Publish'}
           </StyledButton>
         </StyledButtonGroup>
         <ConfirmModal

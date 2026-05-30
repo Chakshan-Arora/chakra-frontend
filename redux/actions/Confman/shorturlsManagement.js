@@ -20,8 +20,7 @@ export const fetchShorturls = callback => {
       dispatch({ type: GET_SHORTURLS, payload: data })
       callback(res.status)
     } catch (err) {
-      console.log(err)
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -33,9 +32,8 @@ export const approveShorturls = (id, callback) => {
       const data = res.data
       dispatch({ type: APPROVE_SHORTURLS, payload: data })
       callback(res)
-    } catch ({ response }) {
-      console.log(response)
-      callback(response)
+    } catch (err) {
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -47,9 +45,8 @@ export const denyShorturls = (id, data, callback) => {
       const responseData = res.data
       dispatch({ type: DENY_SHORTURLS, payload: responseData })
       callback(res)
-    } catch ({ response }) {
-      console.log(response)
-      callback(response)
+    } catch (err) {
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -61,8 +58,8 @@ export const deleteShorturl = (id, callback) => {
       .then((res) => {
         callback(res)
       })
-      .catch((error) => {
-        console.log(error)
+      .catch((err) => {
+        callback(err.response ?? { status: 500, data: {} })
       })
   }
 }
@@ -74,9 +71,8 @@ export const updateShorturl = (id, data, callback) => {
       .then((res) => {
         callback(res)
       })
-      .catch((error) => {
-        console.log(error.response)
-        callback(error.response)
+      .catch((err) => {
+        callback(err.response ?? { status: 500, data: {} })
       })
   }
 }

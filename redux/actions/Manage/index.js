@@ -105,7 +105,7 @@ export const getManagePageJson = (pageId, callback = () => { }) => {
       dispatch(apiDispatch(SET_MANAGE_PAGE_JSON, res.data.json))
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -128,7 +128,7 @@ export const updateManagePageJson = (
       dispatch(getPageInfo(pageId))
       callback(res.status)
     } catch (err) {
-      callback(err)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -151,7 +151,7 @@ export const deletePage = (id, callback) => {
         callback(res.status)
       })
       .catch(err => {
-        callback(err)
+        callback(err.response?.status ?? 500)
       })
   }
 }
@@ -164,7 +164,7 @@ export const getShortURLS = id => {
       .then(res => {
         dispatch(apiDispatch(GET_ALL_SHORTURLS, res.data))
       })
-      .catch(error => { console.log(error) })
+      .catch(() => {})
   }
 }
 

@@ -22,7 +22,7 @@ export const getPageJson = (pageId, callback) => {
       dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -36,7 +36,7 @@ export const getEnglishPageJson = (pageId, callback) => {
       dispatch({ type: types.GET_ENG_PAGE_JSON, payload: res.data })
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -50,7 +50,7 @@ export const publishPage = (pageId, callback) => {
       dispatch({ type: types.PUBLISH_PAGE, payload: res.data })
       callback(res.status)
     } catch (err) {
-      callback(err.response.status)
+      callback(err.response?.status ?? 500)
     }
   }
 }
@@ -100,7 +100,7 @@ export const restorePage = (pageId, callback) => {
       const res = await apiClient.get(restorePageAPIUrl(pageId))
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }
@@ -110,7 +110,7 @@ export const hindiConvert = (pageId, callback) => {
       const res = await apiClient.post(converToHindiPageAPIUrl(pageId))
       callback(res)
     } catch (err) {
-      callback(err.response)
+      callback(err.response ?? { status: 500, data: {} })
     }
   }
 }

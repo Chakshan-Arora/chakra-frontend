@@ -56,17 +56,8 @@ export default function DuplicatePageModal (props) {
   const [createMsg, setCreateMsg] = useState('')
 
   const showToast = res => {
-    switch (res.status) {
-      case CREATE_SUCCESS:
-        generateToast('success', 'Page Duplicated successfully')
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Page Duplication failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
+    if (res.status === CREATE_SUCCESS) {
+      generateToast('success', 'Page Duplicated successfully')
     }
   }
 

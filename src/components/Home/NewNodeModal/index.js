@@ -36,17 +36,8 @@ export default function NewNodeModal(props) {
   }
 
   const showToast = res => {
-    switch (res.status) {
-      case CREATE_SUCCESS:
-        generateToast('success', 'Created ' + props.text + ' successfully')
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Create ' + props.text + ' failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
+    if (res.status === CREATE_SUCCESS) {
+      generateToast('success', 'Created ' + props.text + ' successfully')
     }
   }
 

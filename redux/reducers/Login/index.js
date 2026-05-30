@@ -1,5 +1,5 @@
 // import { initState } from '../../initialState'
-import { CODE_REQUESTED, CHECK_LOGIN, PROMISE, LOGOUT } from '../../types'
+import { CODE_REQUESTED, CHECK_LOGIN, PROMISE, LOGOUT, LOGIN_FAILED } from '../../types'
 const initState = {
   auth: false,
   loggedIn: undefined,
@@ -29,6 +29,13 @@ export default function LoginReducer (state = initState, action) {
         auth: false,
         loggedIn: false,
         user: {}
+      }
+    case LOGIN_FAILED:
+      return {
+        ...state,
+        auth: false,
+        loggedIn: false,
+        loginError: true
       }
 
     default:

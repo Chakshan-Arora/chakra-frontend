@@ -9,10 +9,7 @@ const LogoutApiAction = () => {
       .then(res => {
         dispatch(LogoutActionCreator())
       })
-      .catch(err => {
-        console.log(err)
-        return null
-      })
+      .catch(() => null)
   }
 }
 

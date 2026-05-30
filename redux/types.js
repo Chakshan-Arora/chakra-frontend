@@ -2,6 +2,7 @@ export const CODE_REQUESTED = 'CODE_REQUESTED'
 export const CHECK_LOGIN = 'CHECK_LOGIN'
 export const PROMISE = 'PROMISE'
 export const LOGOUT = 'LOGOUT'
+export const LOGIN_FAILED = 'LOGIN_FAILED'
 
 export const GET_PAGE_JSON = 'GET PAGE JSON'
 export const GET_ENG_PAGE_JSON = 'GET ENG PAGE JSON'

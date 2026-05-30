@@ -58,9 +58,7 @@ export default function SubDomainRequestModal() {
       .then((res) => {
         setValidHomePages(res.data.pages)
       })
-      .catch(({ response }) => {
-        console.log(response.data)
-      })
+      .catch(() => {})
   }, [curFolder])
 
   useEffect(() => {
@@ -70,7 +68,6 @@ export default function SubDomainRequestModal() {
       folder: curFolder,
       homepage: homepage,
     }
-    console.log(data)
     dispatch(
       requestSubdomain(data, (res) => {
         setOpen(false)
@@ -87,17 +84,8 @@ export default function SubDomainRequestModal() {
   }
 
   const showToast = res => {
-    switch (res.status) {
-      case CREATE_SUCCESS:
-        generateToast('success', 'Subdomain Request Initiated')
-        break
-      default:
-        for (const key in res.data) {
-          const errors = res.data[key]
-          console.log(typeof errors)
-          errors.forEach((err) => generateToast('error', `${key}: ${err}`))
-        }
-        break
+    if (res.status === CREATE_SUCCESS) {
+      generateToast('success', 'Subdomain Request Initiated')
     }
   }
 

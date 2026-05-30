@@ -72,11 +72,7 @@ export default function AddSection (props) {
     const data = components[containerIdxMapping[selected]].dummy_json
     const newJson = addNewSection(data, editStore.pageJson)
     dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
-          console.log('Error updating pageJson')
-        }
-      })
+      setPageJson(props.pageId, newJson, () => {})
     )
     setOpen(false)
   }

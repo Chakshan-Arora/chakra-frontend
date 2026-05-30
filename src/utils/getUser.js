@@ -7,20 +7,17 @@ async function getUser (code) {
   let user = null
   if (code !== undefined && code !== null) {
     user = await apiClient
-      .get(getOauthAPIUrl(code), { withCredentials: true })
+      .get(getOauthAPIUrl(code), { withCredentials: true, skipErrorToast: true })
       .then(res => {
         return res.data.user
       })
-      .catch(err => {
-        console.log(err)
-        return null
-      })
+      .catch(() => null)
     if (user !== null) {
       log = true
     }
   } else {
     await apiClient
-      .get(getWhoAmIAPIUrl(), { withCredentials: true })
+      .get(getWhoAmIAPIUrl(), { withCredentials: true, skipErrorToast: true })
       .then(res => {
         if (res.status === 200) {
           user = res.data
@@ -30,10 +27,9 @@ async function getUser (code) {
           user = null
         }
       })
-      .catch(err => {
+      .catch(() => {
         log = false
         user = null
-        console.log(err)
       })
   }
   const payload = {
