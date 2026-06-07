@@ -54,3 +54,12 @@ If using vscode
   ```
 
 - Override this only in the workspace setting for frontend
+
+## Jenkins Credentials (External Dependency)
+
+The Jenkins pipeline for CI and production deploy depends on credentials that are managed outside this repository.
+
+- Required Jenkins credential IDs:
+  - GITHUB_TOKEN (GitHub checks and PR integration)
+
+If these credentials are missing in Jenkins, PR validation/deploy stages will fail even when code is correct.
