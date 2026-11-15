@@ -51,7 +51,11 @@ export default function MyApp(props) {
     <StylesProvider key={key}>
       <Provider store={store}>
         <Head>
-          <title>Content Management System</title>
+          <title>Chakra | IIT Roorkee Content Management System</title>
+          <meta
+            name='description'
+            content='Chakra is the content management system for the IIT Roorkee websites, used by editors to update and publish iitr.ac.in pages.'
+          />
           <meta
             name='viewport'
             content='minimum-scale=1, initial-scale=1, width=device-width'
