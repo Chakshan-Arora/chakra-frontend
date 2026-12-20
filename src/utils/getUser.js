@@ -1,12 +1,16 @@
 import { apiClient } from './apiClient'
 import { getOauthAPIUrl, getWhoAmIAPIUrl } from '../../urls'
+import { LOGIN_STATE_HEADER } from './loginState'
 
-async function getUser (code) {
+async function getUser (code, state) {
   let log = false
   let user = null
   if (code !== undefined && code !== null) {
     user = await apiClient
-      .get(getOauthAPIUrl(code), { withCredentials: true })
+      .get(getOauthAPIUrl(code), {
+        withCredentials: true,
+        headers: state ? { [LOGIN_STATE_HEADER]: state } : {}
+      })
       .then(res => {
         return res.data.user
       })

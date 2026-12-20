@@ -1,6 +1,7 @@
 import React from 'react'
 import Button from '@material-ui/core/Button'
-import { OAUTH_AUTHORISE_URL } from '../../utils/auth_cred'
+import { buildAuthoriseUrl } from '../../utils/auth_cred'
+import { createLoginState } from '../../utils/loginState'
 import ManOnStandIcon from '../../../public/assets/ManOnStand.svg'
 import ImgIcon from '../../../public/assets/imgLogo.svg'
 import useStyles from './index.module.css'
@@ -11,7 +12,7 @@ import Navbar from '../../components/common/Navbar'
 function Login () {
   const classes = useStyles()
   const redirect = () => {
-    window.location.href = OAUTH_AUTHORISE_URL
+    window.location.href = buildAuthoriseUrl(createLoginState())
   }
   return (
     <div>

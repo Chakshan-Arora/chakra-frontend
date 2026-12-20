@@ -42,3 +42,31 @@ test('desktop mode fills the available width', async ({ page }) => {
   expect(box.width).toBeCloseTo(container, 0)
   expect(box.width).toBeGreaterThan(1000)
 })
+
+test('the previewed page runs apart from the editor', async ({ page }) => {
+  await page.evaluate(() => { document.cookie = 'chakra_csrftoken=editor-token; path=/' })
+  const frame = page.frameLocator('iframe')
+  await expect(frame.locator('#w')).not.toBeEmpty()
+  const seen = await frame.locator('html').evaluate(() => {
+    const attempt = read => {
+      try {
+        return String(read())
+      } catch (err) {
+        return err.name
+      }
+    }
+    return {
+      origin: window.origin,
+      cookie: attempt(() => document.cookie),
+      parentTitle: attempt(() => window.parent.document.title),
+      topTitle: attempt(() => window.top.document.title)
+    }
+  })
+  expect(seen).toEqual({
+    origin: 'null',
+    cookie: 'SecurityError',
+    parentTitle: 'SecurityError',
+    topTitle: 'SecurityError'
+  })
+  await expect(page.locator('iframe')).toHaveAttribute('sandbox', 'allow-scripts')
+})

@@ -20,15 +20,9 @@ const DESKTOP = { width: '100%', height: '100%' }
 const TABLET = { width: '768px', height: '1024px' } // iPad portrait viewport
 const PHONE = { width: '390px', height: '844px' } // iPhone 14 viewport
 // Mobile browsers use overlay scrollbars that take no layout width.
-const HIDE_SCROLLBARS_CSS =
-  'html, body { scrollbar-width: none } ::-webkit-scrollbar { display: none }'
-
-// The blob URL shares our origin, so the frame document can be styled directly.
-function hideScrollbars (e) {
-  const style = e.target.contentDocument.createElement('style')
-  style.textContent = HIDE_SCROLLBARS_CSS
-  e.target.contentDocument.head.appendChild(style)
-}
+// The frame cannot be reached from here, so the rule travels with the page HTML.
+const HIDE_SCROLLBARS_STYLE =
+  '<style>html, body { scrollbar-width: none } ::-webkit-scrollbar { display: none }</style>'
 
 function Iframe (props) {
   const classes = useStyles()
@@ -36,10 +30,9 @@ function Iframe (props) {
 
   return (
     <iframe
-      key={`${props.src} ${props.device.width}`} // remount so onLoad runs on device change
       style={props.device}
       src={props.src}
-      onLoad={isDevice ? hideScrollbars : undefined}
+      sandbox='allow-scripts' // the page runs in its own origin, apart from the editor
       className={clsx(classes.iframe, isDevice && classes.deviceFrame)}
     />
   )
@@ -52,6 +45,7 @@ function PreviewComp (props) {
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const previewStore = useSelector(state => state.preview)
   const { publish, publishing } = usePublishPage(props.pageId)
+  const [device, setDevice] = useState(DESKTOP)
 
   useEffect(() => {
     if (props.pageId !== null) {
@@ -86,18 +80,17 @@ function PreviewComp (props) {
       return undefined
     }
 
-    const blob = new Blob([data], { type: 'text/html' })
+    const html = device === DESKTOP ? data : data + HIDE_SCROLLBARS_STYLE
+    const blob = new Blob([html], { type: 'text/html' })
     const url = URL.createObjectURL(blob)
     setHtmlBlobUrl(url)
 
     return () => {
       URL.revokeObjectURL(url)
     }
-  }, [previewStore.data, previewStore.loading])
+  }, [previewStore.data, previewStore.loading, device])
 
   const previewStyles = useStyles()
-
-  const [device, setDevice] = useState(DESKTOP)
 
   switch (errorfetching) {
     case true:

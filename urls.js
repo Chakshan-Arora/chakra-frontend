@@ -66,7 +66,7 @@ export const getWhoAmIAPIUrl = () => {
 }
 
 export const getOauthAPIUrl = code => {
-  return `${BaseChakraAuthAPIUrl()}/oauth_redirect/?code=${code}`
+  return `${BaseChakraAuthAPIUrl()}/oauth_redirect/?code=${encodeURIComponent(code)}`
 }
 
 export const getHomepageAPIUrl = () => {
